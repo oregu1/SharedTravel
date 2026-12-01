@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using SharedTravel.Models.Helpers;
+using System.Collections.ObjectModel;
 
 namespace SharedTravel.Models;
 
@@ -13,10 +14,10 @@ public class Trip
     public CountryCode CountryCode { get; set; } = CountryCode.US;
     
     //  COLLECTIONS
-    public List<City> Cities { get; set; } = new List<City>();
-    public List<Participant> Participants { get; set; } = new List<Participant>();
-    public List<Expense> Expenses { get; set; } = new List<Expense>();
-    public List<Settlement> Settlements { get; set; } = new List<Settlement>();
+    public ObservableCollection<City> Cities { get; set; } = new ObservableCollection<City>();
+    public ObservableCollection<Participant> Participants { get; set; } = new ObservableCollection<Participant>();
+    public ObservableCollection<Expense> Expenses { get; set; } = new ObservableCollection<Expense>();
+    public ObservableCollection<Settlement> Settlements { get; set; } = new ObservableCollection<Settlement>();
 
     // Только для показа на экране: название страны считается из CountryCode, поля помеченные аттрибутом [NotMapped] в базе не хранится, только на клиенте.
     [NotMapped]

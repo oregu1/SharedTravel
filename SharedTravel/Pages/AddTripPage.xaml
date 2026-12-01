@@ -4,18 +4,47 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:viewModels="clr-namespace:SharedTravel.ViewModels"
+    xmlns:models="clr-namespace:SharedTravel.Models"
     x:Class="SharedTravel.Pages.AddTripPage"
     x:DataType="viewModels:AddTripViewModel"
     Title="New trip">
 
-    <VerticalStackLayout Padding="16" Spacing="12">
-
-        <Label Text="Trip name" />
-
-        <Entry
-            Text="{Binding Trip.Name, Mode=TwoWay}"
-            Placeholder="For example, summer in Italy" />
-
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <!-- TRIP NAME -->
+            <Label Text="Trip name" />
+            <Entry
+                Text="{Binding Trip.Name, Mode=TwoWay}"
+                Placeholder="For example, summer in Italy" />
+            <!-- TRIP DATES -->
+            <Label Text="Start date"/>
+            <DatePicker
+                Date="{Binding Trip.StartDate, Mode=TwoWay}"
+                Format="dd.MM.yyyy"/>
+            <Label Text="End date"/>
+            <DatePicker
+                Date="{Binding Trip.EndDate, Mode=TwoWay}"
+                Format="dd.MM.yyyy"/>
+            <!-- TRIP COUNTRIES -->
+            <Label Text="Country" />
+            <Picker
+                Title="Select country"
+                ItemsSource="{Binding Countries}"
+                ItemDisplayBinding="{Binding Name, x:DataType=models:CountryOption}"
+                SelectedItem="{Binding SelectedCountry, Mode=TwoWay}" />
+            <!-- TRIP CURRENCY -->
+            <Label Text="Currency" />
+            <Picker
+                Title="Select currency"
+                ItemsSource="{Binding Currencies}"
+                SelectedItem="{Binding Trip.CurrencyCode, Mode=TwoWay}"/>
+            <!-- PLANNED BUDGET -->
+            <Label Text="Planned budget"/>
+            <Entry
+                Text="{Binding Trip.PlannedBudget, Mode=TwoWay}"
+                Keyboard="Numeric"
+                Placeholder="How much do you plan to spend?"/>
+        </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>
