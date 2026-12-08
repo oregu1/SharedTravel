@@ -12,48 +12,93 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="12">
             <!-- TRIP NAME -->
-            <Label Text="Trip name" />
+            <Label Text="Trip name" FontSize="{StaticResource FieldHeaderSize}"/>
             <Entry
                 Text="{Binding Trip.Name, Mode=TwoWay}"
                 Placeholder="For example, summer in Italy" />
             <!-- TRIP DATES -->
-            <Label Text="Start date"/>
+            <Label Text="Start date" FontSize="{StaticResource FieldHeaderSize}"/>
             <DatePicker
                 Date="{Binding Trip.StartDate, Mode=TwoWay}"
                 Format="dd.MM.yyyy"/>
-            <Label Text="End date"/>
+            <Label Text="End date" FontSize="{StaticResource FieldHeaderSize}"/>
             <DatePicker
                 Date="{Binding Trip.EndDate, Mode=TwoWay}"
                 Format="dd.MM.yyyy"/>
             <!-- TRIP COUNTRIES -->
-            <Label Text="Country" />
+            <Label Text="Country" FontSize="{StaticResource FieldHeaderSize}"/>
             <Picker
                 Title="Select country"
                 ItemsSource="{Binding Countries}"
                 ItemDisplayBinding="{Binding Name, x:DataType=models:CountryOption}"
                 SelectedItem="{Binding SelectedCountry, Mode=TwoWay}" />
             <!-- TRIP CURRENCY -->
-            <Label Text="Currency" />
+            <Label Text="Currency" FontSize="{StaticResource FieldHeaderSize}"/>
             <Picker
                 Title="Select currency"
                 ItemsSource="{Binding Currencies}"
                 SelectedItem="{Binding Trip.CurrencyCode, Mode=TwoWay}"/>
             <!-- PLANNED BUDGET -->
-            <Label Text="Planned budget"/>
+            <Label Text="Planned budget" FontSize="{StaticResource FieldHeaderSize}"/>
             <Entry
+                x:Name="PlannedBudgetEntry"
                 Text="{Binding Trip.PlannedBudget, Mode=TwoWay}"
                 Keyboard="Numeric"
                 Placeholder="How much do you plan to spend?"/>
             <!-- CITIES -->
-            <Label Text="Cities" />
+            <Label Text="Cities" FontSize="{StaticResource FieldHeaderSize}"/>
             <Entry
+                x:Name="CityNameEntry"
                 Text="{Binding NewCity.Name, Mode=TwoWay}"
                 Placeholder="Enter city name"/>
-            <Button
-                Text="Add city"
-                FontSize="14"
-                Command="{Binding AddCityCommand}"
-                WidthRequest="200"/>
+           <Button
+               Text="Add city"
+               FontSize="14"
+               Command="{Binding AddCityCommand}"
+               WidthRequest="200">
+               
+               <!-- Colors for Enabled/Disabled button states -->
+               <VisualStateManager.VisualStateGroups>
+                   <VisualStateGroup x:Name="CommonStates">
+                       <!-- Enabled -->
+                       <VisualState x:Name="Normal">
+                           <VisualState.Setters>
+                               <Setter
+                                   Property="BackgroundColor"
+                                   Value="#1F29F5" />
+                               <Setter
+                                   Property="TextColor"
+                                   Value="#FFFFFF" />
+                           </VisualState.Setters>
+                       </VisualState>
+                       <!-- Disabled -->
+                       <VisualState x:Name="Disabled">
+                           <VisualState.Setters>
+                               <Setter
+                                   Property="BackgroundColor"
+                                   Value="#ECF0F3" />
+                               <Setter
+                                   Property="TextColor"
+                                   Value="#FFFFFF" />
+                           </VisualState.Setters>
+                       </VisualState>
+                   </VisualStateGroup>
+               </VisualStateManager.VisualStateGroups>
+               
+               <Button.Triggers>
+                   <DataTrigger
+                        TargetType="Button"
+                        Binding="{Binding Text.Length,
+                        Source={x:Reference CityNameEntry},
+                        x:DataType=Entry,
+                        FallbackValue=0,
+                        TargetNullValue=0}"
+                        Value="0">
+                       
+                       <Setter Property="IsEnabled" Value="False"/>
+                   </DataTrigger>
+               </Button.Triggers>
+           </Button>
             <FlexLayout
                 Direction="Row"
                 Wrap="Wrap"
@@ -82,14 +127,57 @@
                 </BindableLayout.ItemTemplate>
             </FlexLayout>
             <!-- PARTICIPANTS -->
-            <Label Text="Participants" />
+            <Label Text="Participants" FontSize="{StaticResource FieldHeaderSize}"/>
             <Entry
+                x:Name="ParticipantNameEntry"
                 Text="{Binding NewParticipant.Name, Mode=TwoWay}"
                 Placeholder="Enter participant name"/>
             <Button
                 Text="Add participant"
                 Command="{Binding AddParticipantCommand}"
-                WidthRequest="200"/>
+                WidthRequest="200">
+                <!-- Colors for Enabled/Disabled button states -->
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="CommonStates">
+                    <!-- Enabled -->
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter
+                                    Property="BackgroundColor"
+                                    Value="#1F29F5" />
+                                <Setter
+                                    Property="TextColor"
+                                    Value="#FFFFFF" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    <!-- Disabled -->
+                        <VisualState x:Name="Disabled">
+                            <VisualState.Setters>
+                                <Setter
+                                    Property="BackgroundColor"
+                                    Value="#ECF0F3" />
+                                <Setter
+                                    Property="TextColor"
+                                    Value="#FFFFFF" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+                
+                <Button.Triggers>
+                    <DataTrigger
+                        TargetType="Button"
+                        Binding="{Binding Text.Length,
+                        Source={x:Reference ParticipantNameEntry},
+                        x:DataType=Entry,
+                        FallbackValue=0,
+                        TargetNullValue=0}"
+                        Value="0">
+                        
+                        <Setter Property="IsEnabled" Value="False"></Setter>
+                    </DataTrigger>
+                </Button.Triggers>
+            </Button>
             <FlexLayout
                 Direction="Row"
                 Wrap="Wrap"
@@ -113,6 +201,15 @@
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
             </FlexLayout>
+            
+            <!-- Add trip -->
+            <Button
+                Text="Add trip"
+                Command="{Binding AddTripToDbCommand}"
+                WidthRequest="200"
+                FontSize="24"
+                BackgroundColor="#FF9A3C">
+            </Button>
         </VerticalStackLayout>
     </ScrollView>
 

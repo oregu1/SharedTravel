@@ -17,7 +17,7 @@
         <Label
             Grid.Row="0"
             Text="My trips"
-            FontSize="{StaticResource HeaderSize}"
+            FontSize="{StaticResource MainHeaderSize}"
             FontAttributes="Bold"
             HorizontalOptions="Center"
             Padding="0,0,0,10"
@@ -53,29 +53,35 @@
                                 Aspect="AspectFill"
                                 />
                             <Grid
-                                Padding="16"
+                                Padding="0"
                                 RowDefinitions="Auto,*,Auto"
                                 ColumnDefinitions="*"
-                                RowSpacing="8"
+                                RowSpacing="0"
                                 >
                                 <!-- 1st ROW COUNTRY NAME & PARTICIPANTS COUNT -->
                                 <Grid
                                     Grid.Row="0"
+                                    Padding="10,10,10,0"
                                     ColumnDefinitions="*,Auto"
-                                    ColumnSpacing="12">
+                                    RowDefinitions="Auto,Auto"
+                                    ColumnSpacing="12"
+                                    RowSpacing="4">
+                                    <!-- TRIP NAME -->
                                     <Label
+                                        Grid.Row="0"
                                         Grid.Column="0"
-                                        Text="{Binding CountryName}"
-                                        TextColor="White"
+                                        Text="{Binding Name}"
+                                        TextColor="Black"
                                         FontSize="18"
                                         FontAttributes="Bold"
                                         VerticalOptions="Center"
                                         MaxLines="1"
-                                        LineBreakMode="TailTruncation"/>
-                                    
+                                        LineBreakMode="TailTruncation" />
+                                    <!-- PARTICIPANTS -->
                                     <HorizontalStackLayout
+                                        Grid.Row="0"
                                         Grid.Column="1"
-                                        Spacing="5"
+                                        Spacing="4"
                                         VerticalOptions="Center">
 
                                         <Label
@@ -85,34 +91,46 @@
 
                                         <Label
                                             Text="{Binding Participants.Count}"
-                                            TextColor="White"
+                                            TextColor="Black"
                                             FontSize="14"
+                                            FontAttributes="Bold"
                                             VerticalOptions="Center" />
 
                                     </HorizontalStackLayout>
+                                    <!-- COUNTRY -->
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Text="{Binding CountryName}"
+                                        TextColor="Black"
+                                        FontSize="14"
+                                        MaxLines="1"
+                                        LineBreakMode="TailTruncation" />
+
                                 </Grid>
                                 
                                 <!-- 3rd ROW FADE & PLANNED BUDGET/TRIP DATES -->
-                                <Grid
+                                <Border
                                     Grid.Row="2"
+                                    Padding="10,14"
+                                    MinimumHeightRequest="80"
+                                    StrokeThickness="0"
                                     VerticalOptions="End">
-                                    <BoxView InputTransparent="True">
-                                        <BoxView.Background>
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="18,18,0,0" />
+                                    </Border.StrokeShape>
+                                    <Border.Background>
                                             <LinearGradientBrush
                                                 StartPoint="0,0"
                                                 EndPoint="0,1">
                                                 <GradientStop
-                                                    Color="#55000000"
+                                                    Color="#99000000"
                                                     Offset="0" />
                                                 <GradientStop
-                                                    Color="#10000000"
-                                                    Offset="0.4" />
-                                                <GradientStop
-                                                    Color="#DD000000"
+                                                    Color="#E6000000"
                                                     Offset="1" />
                                             </LinearGradientBrush>
-                                        </BoxView.Background>
-                                    </BoxView>
+                                    </Border.Background>
                                     
                                     <Grid
                                         ColumnDefinitions="*,Auto"
@@ -153,7 +171,7 @@
                                                 HorizontalTextAlignment="End" />
                                         </VerticalStackLayout>
                                     </Grid>
-                                </Grid>
+                                </Border>
                             </Grid>
                         </Grid>
                     </Border>

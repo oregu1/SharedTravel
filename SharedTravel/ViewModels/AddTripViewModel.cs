@@ -2,6 +2,8 @@
 using SharedTravel.Models.Helpers;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using SharedTravel.Data;
+using System.Globalization;
 
 namespace SharedTravel.ViewModels;
 
@@ -69,5 +71,79 @@ public partial class AddTripViewModel : ObservableObject
         
         Trip.Participants.Add(participant);
         NewParticipant = new Participant(); // Очищаем input после ввода, создавая новый объект.
+    }
+
+    [RelayCommand]
+    private async Task AddTripToDb()
+    {
+        // Trip name validation
+        if (string.IsNullOrWhiteSpace(Trip.Name))
+        {
+            await Shell.Current.DisplayAlertAsync(
+            "Attention",
+            "Enter trip name.",
+            "OK");
+            return;
+        }
+        
+        // Trip dates validation
+        if (Trip.EndDate < Trip.StartDate || (Trip.StartDate == default))
+        {
+            await Shell.Current.DisplayAlertAsync(
+            "Attention",
+            "Enter proper date",
+            "OK");
+            
+            return;
+        }
+        
+        // Trip budget validation
+        if (Trip.PlannedBudget <= 0)
+        {
+            await Shell.Current.DisplayAlertAsync(
+                "Attention",
+                "Enter proper budget. It can't be negative",
+                "OK");
+            return;
+        }
+
+        if (Trip.Cities.Count == 0)
+        {
+            await Shell.Current.DisplayAlertAsync(
+            "Attention",
+            "Add at least 1 city",
+            "OK");
+            return;
+        }
+        
+        if (Trip.Participants.Count == 0)
+        {
+            await Shell.Current.DisplayAlertAsync(
+                "Attention",
+                "Add at least 1 participant",
+                "OK");
+            return;
+        }
+
+        Trip.Name = Trip.Name.Trim();
+        try
+        {
+            using var db = new AppDbContext();
+
+            db.Trips.Add(Trip);
+            await db.SaveChangesAsync();
+        }
+        catch (Exception e)
+        {
+            System.Diagnostics.Debug.WriteLine(e);
+
+            await Shell.Current.DisplayAlertAsync(
+                "Error",
+                "Failed to save the trip. Please try again.",
+                "OK");
+            return;
+        }
+
+        await Shell.Current.GoToAsync("..");
     }
 }
