@@ -10,6 +10,7 @@ namespace SharedTravel
             
             //  ROUTES
             Routing.RegisterRoute(nameof(AddTripPage), typeof(AddTripPage));
+            Routing.RegisterRoute(nameof(TripDetailsPage), typeof(TripDetailsPage));
         }
     }
 }

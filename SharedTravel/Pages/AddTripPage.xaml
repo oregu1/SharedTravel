@@ -206,6 +206,9 @@
             <Button
                 Text="Add trip"
                 Command="{Binding AddTripToDbCommand}"
+                CommandParameter="{Binding Text, 
+                Source={x:Reference PlannedBudgetEntry},
+                x:DataType=Entry}"
                 WidthRequest="200"
                 FontSize="24"
                 BackgroundColor="#FF9A3C">

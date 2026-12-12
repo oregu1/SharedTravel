@@ -42,6 +42,19 @@
                         Padding="0"
                         StrokeThickness="0"
                         BackgroundColor="#203947">
+                        <Border.GestureRecognizers>
+                            <!--
+                                CommandParameter="{Binding .}" передаёт сам объект Trip
+                                RelativeSource находит родительский BindingContext типа MainViewModel, чтобы получить команду открытия
+                            -->
+                            <TapGestureRecognizer
+                                Command="{Binding OpenTripDetailsPageCommand,
+                                Source={RelativeSource
+                                AncestorType={x:Type viewModels:MainViewModel}},
+                                x:DataType=viewModels:MainViewModel}"
+                                CommandParameter="{Binding .}">
+                            </TapGestureRecognizer>
+                        </Border.GestureRecognizers>
                         <!-- Закгруленный элемент -->
                         <Border.StrokeShape>
                             <RoundRectangle CornerRadius="22"/>
@@ -190,7 +203,7 @@
             Grid.Row="2"
             Text="Add new trip"
             BackgroundColor="LightBlue"
-            Command="{Binding GoToAddTripPageCommand}"
+            Command="{Binding OpenAddTripPageCommand}"
         />
     </Grid>
 </ContentPage>

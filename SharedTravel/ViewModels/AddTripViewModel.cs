@@ -74,7 +74,7 @@ public partial class AddTripViewModel : ObservableObject
     }
 
     [RelayCommand]
-    private async Task AddTripToDb()
+    private async Task AddTripToDb(string? budgetText)
     {
         // Trip name validation
         if (string.IsNullOrWhiteSpace(Trip.Name))
@@ -98,15 +98,20 @@ public partial class AddTripViewModel : ObservableObject
         }
         
         // Trip budget validation
-        if (Trip.PlannedBudget <= 0)
+        if (!decimal.TryParse(budgetText, NumberStyles.Number, CultureInfo.CurrentCulture, out var budget) ||
+            budget <= 0)
         {
             await Shell.Current.DisplayAlertAsync(
                 "Attention",
-                "Enter proper budget. It can't be negative",
+                "Enter a budget greater than zero.",
                 "OK");
+
             return;
         }
 
+        Trip.PlannedBudget = budget;
+
+        //  Cities validation
         if (Trip.Cities.Count == 0)
         {
             await Shell.Current.DisplayAlertAsync(
@@ -116,6 +121,7 @@ public partial class AddTripViewModel : ObservableObject
             return;
         }
         
+        //  Participants validation
         if (Trip.Participants.Count == 0)
         {
             await Shell.Current.DisplayAlertAsync(
@@ -125,6 +131,7 @@ public partial class AddTripViewModel : ObservableObject
             return;
         }
 
+        //  Add new trip to SQL
         Trip.Name = Trip.Name.Trim();
         try
         {

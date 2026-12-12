@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:SharedTravel.Models"
+             x:Class="SharedTravel.Pages.TripDetailsPage"
+             xmlns:viewModels="clr-namespace:SharedTravel.ViewModels"
+             x:DataType="viewModels:TripDetailsPageViewModel">
+    <ContentPage.Content>
+        <ScrollView Padding="16,0">
+            <VerticalStackLayout>
+                <Grid
+                    ColumnDefinitions="*, Auto"
+                    ColumnSpacing="12">
+                    <!-- Trip Name -->
+                    <Label
+                        Grid.Column="0"
+                        Text="{Binding Trip.Name}"
+                        FontSize="{StaticResource MainHeaderSize}"
+                        FontAttributes="Bold"
+                        VerticalOptions="End"
+                        MaxLines="1"
+                        LineBreakMode="TailTruncation" />
+                    <!-- Trip Date -->
+                    <Label
+                        Grid.Column="1"
+                        FontSize="14"
+                        VerticalOptions="Center"
+                        HorizontalTextAlignment="End">
+
+                        <Label.Text>
+                            <MultiBinding
+                                StringFormat="{}{0:dd.MM}–{1:dd.MM.yyyy} ({2})">
+                                <Binding Path="Trip.StartDate" />
+                                <Binding Path="Trip.EndDate" />
+                                <Binding Path="Trip.DurationDays" />
+                            </MultiBinding>
+                        </Label.Text>
+                    </Label>
+                </Grid>
+                
+                <Label
+                    Text="{Binding Trip.CountryName}"
+                    FontSize="16" />
+                
+                <!-- CITIES -->
+                <VerticalStackLayout
+                    Margin="0,16,0,0"
+                    Spacing="8">
+                    
+                    <Label
+                        Text="Cities"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+                    
+                    <FlexLayout
+                        Direction="Row"
+                        Wrap="Wrap"
+                        JustifyContent="Start"
+                        AlignItems="Start"
+                        AlignContent="Start"
+                        BindableLayout.ItemsSource="{Binding Trip.Cities}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:City">
+                                <Border
+                                    Padding="12,6"
+                                    Margin="0,0,6,6"
+                                    BackgroundColor="#DBEAFE"
+                                    StrokeThickness="0">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="16" />
+                                    </Border.StrokeShape>
+
+                                    <Label
+                                        Text="{Binding Name}"
+                                        TextColor="#1E40AF"
+                                        LineBreakMode="WordWrap" />
+
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+                <!-- PARTICIPANTS -->
+                <VerticalStackLayout
+                    Margin="0,16,0,0"
+                    Spacing="8">
+                    
+                    <Label
+                        Text="Participants"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+                    
+                    <FlexLayout
+                        Direction="Row"
+                        Wrap="Wrap"
+                        JustifyContent="Start"
+                        AlignItems="Start"
+                        AlignContent="Start"
+                        BindableLayout.ItemsSource="{Binding Trip.Participants}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Participant">
+                                <Border
+                                    Padding="12,6"
+                                    Margin="0,0,6,6"
+                                    BackgroundColor="#DBEAFE"
+                                    StrokeThickness="0">
+
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="16" />
+                                    </Border.StrokeShape>
+
+                                    <Label
+                                        Text="{Binding Name}"
+                                        TextColor="#1E40AF"
+                                        LineBreakMode="WordWrap" />
+
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                    
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

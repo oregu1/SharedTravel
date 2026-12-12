@@ -36,8 +36,21 @@ public partial class MainViewModel
     }
 
     [RelayCommand]
-    private async Task GoToAddTripPage()
+    private async Task OpenAddTripPage()
     {
         await Shell.Current.GoToAsync(nameof(AddTripPage));
+    }
+
+    [RelayCommand]
+    private async Task OpenTripDetailsPage(Trip? trip)
+    {
+        if (trip == null) return;
+        
+        await Shell.Current.GoToAsync(
+        nameof(TripDetailsPage),
+        new ShellNavigationQueryParameters
+        {
+            ["Trip"] = trip
+        });
     }
 }

@@ -25,6 +25,9 @@ public class Trip
     [NotMapped]
     public string CitiesNames => string.Join(", ", Cities.Select(c => c.Name));
     [NotMapped]
+    public int DurationDays =>
+        (EndDate.Date - StartDate.Date).Days + 1;
+    [NotMapped]
     public string ParticipantsNames => string.Join(", ", Participants.Select(c => c.Name));
     [NotMapped]
     public decimal TotalExpenses => Expenses.Sum(expense => expense.Amount);
