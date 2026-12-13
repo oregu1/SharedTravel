@@ -63,20 +63,12 @@
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="models:City">
                                 <Border
-                                    Padding="12,6"
-                                    Margin="0,0,6,6"
-                                    BackgroundColor="#DBEAFE"
-                                    StrokeThickness="0">
-
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="16" />
-                                    </Border.StrokeShape>
+                                    Style="{StaticResource CardStyle}"
+                                    Margin="0,0,6,6">
 
                                     <Label
                                         Text="{Binding Name}"
-                                        TextColor="#1E40AF"
-                                        LineBreakMode="WordWrap" />
-
+                                        Style="{StaticResource ChipLabelStyle}" />
                                 </Border>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
@@ -102,26 +94,40 @@
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="models:Participant">
                                 <Border
-                                    Padding="12,6"
-                                    Margin="0,0,6,6"
-                                    BackgroundColor="#DBEAFE"
-                                    StrokeThickness="0">
-
-                                    <Border.StrokeShape>
-                                        <RoundRectangle CornerRadius="16" />
-                                    </Border.StrokeShape>
+                                    Style="{StaticResource CardStyle}"
+                                    Margin="0,0,6,6">
 
                                     <Label
                                         Text="{Binding Name}"
-                                        TextColor="#1E40AF"
-                                        LineBreakMode="WordWrap" />
-
+                                        Style="{StaticResource ChipLabelStyle}" />
                                 </Border>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </FlexLayout>
-                    
                 </VerticalStackLayout>
+                <!-- EXPENSES & CURRENCY -->
+                <VerticalStackLayout 
+                    Margin="0,16,0,0"
+                    Spacing="8">
+                    <Label 
+                        Text="Total expenses"
+                        FontSize="18"
+                        FontAttributes="Bold"/>
+                    <Label
+                        FontSize="24"
+                        FontAttributes="Bold">
+                        <Label.Text>
+                            <MultiBinding StringFormat="{}{0:N2} {1}">
+                                <Binding Path="Trip.TotalExpenses" />
+                                <Binding Path="Trip.CurrencyCode" />
+                            </MultiBinding>
+                        </Label.Text>
+                    </Label>
+                </VerticalStackLayout>
+                <Button
+                    Text="Add expense"
+                    Margin="0,16,0,0"
+                    Command="{Binding OpenAddExpensePageCommand}"/>
             </VerticalStackLayout>
         </ScrollView>
     </ContentPage.Content>

@@ -110,18 +110,12 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:City">
                         <Border
-                            Padding="8"
-                            Margin="0,0,4,4"
-                            BackgroundColor="LightGrey"
-                            HorizontalOptions="Start">
-
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="22" />
-                            </Border.StrokeShape>
+                            Style="{StaticResource CardStyle}"
+                            Margin="0,0,6,6">
 
                             <Label
                                 Text="{Binding Name}"
-                                LineBreakMode="WordWrap" />
+                                Style="{StaticResource ChipLabelStyle}" />
                         </Border>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
@@ -189,14 +183,12 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:Participant">
                         <Border
-                            Padding="8"
-                            Margin="0,0,4,4"
-                            BackgroundColor="LightGrey"
-                            HorizontalOptions="Start">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="22"/>
-                            </Border.StrokeShape>
-                            <Label Text="{Binding Name}" />
+                            Style="{StaticResource CardStyle}"
+                            Margin="0,0,6,6">
+
+                            <Label
+                                Text="{Binding Name}"
+                                Style="{StaticResource ChipLabelStyle}" />
                         </Border>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>

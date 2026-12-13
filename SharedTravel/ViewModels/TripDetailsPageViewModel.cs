@@ -1,5 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using SharedTravel.Models;
+using CommunityToolkit.Mvvm.Input;
+using SharedTravel.Pages;
 
 namespace SharedTravel.ViewModels;
 
@@ -16,5 +18,11 @@ public partial class TripDetailsPageViewModel : ObservableObject, IQueryAttribut
         {
             Trip = trip;
         }
+    }
+    
+    [RelayCommand]
+    private async Task OpenAddExpensePage()
+    {
+        await Shell.Current.GoToAsync(nameof(AddExpensePage));
     }
 }

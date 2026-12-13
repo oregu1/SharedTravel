@@ -4,9 +4,21 @@
     <!-- Общие размеры шрифтов -->
     <x:Double x:Key="MainHeaderSize">28</x:Double>
     <x:Double x:Key="FieldHeaderSize">16</x:Double>
+    
+    <!-- Общие для border & label -->
     <Style x:Key="CardStyle" TargetType="Border">
-        <Setter Property="StrokeShape" Value="RoundRectangle 10"/>
-        <Setter Property="Padding" Value="10"/>
-        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}"/>
+        <Setter Property="Padding" Value="12, 6" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="BackgroundColor" Value="#DBEAFE"/>
+        <Setter Property="StrokeThickness" Value="0"/>
+        <Setter Property="StrokeShape">
+            <Setter.Value>
+                <RoundRectangle CornerRadius="22" />
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ChipLabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="#1E40AF" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
     </Style>
 </ResourceDictionary>
