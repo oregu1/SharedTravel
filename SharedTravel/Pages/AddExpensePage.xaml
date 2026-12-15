@@ -2,13 +2,34 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="SharedTravel.Pages.AddExpensePage">
+             xmlns:viewModels="clr-namespace:SharedTravel.ViewModels"
+             xmlns:models="clr-namespace:SharedTravel.Models"
+             x:Class="SharedTravel.Pages.AddExpensePage"
+             x:DataType="viewModels:AddExpenseViewModel">
     <ContentPage.Content>
         <VerticalStackLayout Padding="16,0">
             <Label
                 Text="New expense"
                 FontSize="24"
                 FontAttributes="Bold" />
+            
+            <!-- EXPENSE TITLE -->
+            <Entry 
+                Placeholder="Expense name"
+                Text="{Binding Expense.Title, Mode=TwoWay}"/>
+            
+            <!-- EXPENSE CATEGORY -->
+            <Picker
+                Title="Select category"
+                ItemsSource="{Binding Categories}"
+                ItemDisplayBinding="{Binding Type, x:DataType=models:Category}"
+                SelectedItem="{Binding Expense.Category, Mode=TwoWay}"/>
+            <!-- PAID BY -->
+            <Picker
+                Title="Paid By"
+                ItemsSource="{Binding Trip.Participants}"
+                ItemDisplayBinding="{ Binding Name, x:DataType=models:Participant}"
+                SelectedItem="{ Binding Expense.PaidBy, Mode=TwoWay}"/>
         </VerticalStackLayout>
     </ContentPage.Content>
 </ContentPage>
