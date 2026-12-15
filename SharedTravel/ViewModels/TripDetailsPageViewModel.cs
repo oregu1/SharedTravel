@@ -23,6 +23,14 @@ public partial class TripDetailsPageViewModel : ObservableObject, IQueryAttribut
     [RelayCommand]
     private async Task OpenAddExpensePage()
     {
-        await Shell.Current.GoToAsync(nameof(AddExpensePage));
+        if (Trip is null)
+            return;
+
+        await Shell.Current.GoToAsync(
+            nameof(AddExpensePage),
+            new ShellNavigationQueryParameters
+            {
+                ["Trip"] = Trip
+            });
     }
 }

@@ -52,10 +52,9 @@
                 Text="{Binding NewCity.Name, Mode=TwoWay}"
                 Placeholder="Enter city name"/>
            <Button
+               Style="{StaticResource GeneralButtonStyle}"
                Text="Add city"
-               FontSize="14"
-               Command="{Binding AddCityCommand}"
-               WidthRequest="200">
+               Command="{Binding AddCityCommand}">
                
                <!-- Colors for Enabled/Disabled button states -->
                <VisualStateManager.VisualStateGroups>
@@ -129,7 +128,7 @@
             <Button
                 Text="Add participant"
                 Command="{Binding AddParticipantCommand}"
-                WidthRequest="200">
+                Style="{StaticResource GeneralButtonStyle}">
                 <!-- Colors for Enabled/Disabled button states -->
                 <VisualStateManager.VisualStateGroups>
                     <VisualStateGroup x:Name="CommonStates">
@@ -201,7 +200,7 @@
                 CommandParameter="{Binding Text, 
                 Source={x:Reference PlannedBudgetEntry},
                 x:DataType=Entry}"
-                WidthRequest="200"
+                Style="{StaticResource GeneralButtonStyle}"
                 FontSize="24"
                 BackgroundColor="#FF9A3C">
             </Button>
