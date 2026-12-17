@@ -1,9 +1,11 @@
-﻿namespace SharedTravel.Models;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+namespace SharedTravel.Models;
 
-public class ExpenseShare
+public partial class ExpenseShare : ObservableObject
 {
     public Guid Id { get; set; } = Guid.NewGuid();
-    public decimal Amount { get; set; }   // сколько этот человек "потребил"
+    [ObservableProperty]
+    private decimal _amount;   // сколько этот человек "потребил"
 
     public Guid ExpenseId { get; set; }
     public Expense? Expense { get; set; }

@@ -1,5 +1,6 @@
 ﻿using SharedTravel.ViewModels;
 using SharedTravel.Models;
+using SharedTravel.Converters;
 
 namespace SharedTravel.Pages;
 
@@ -77,6 +78,107 @@ public partial class AddExpensePage : ContentPage
         paidByPicker.SetBinding(Picker.SelectedItemProperty,
             new Binding("Expense.PaidBy", mode: BindingMode.TwoWay));
         
+        // Expense amount
+        var amountEntry = new Entry
+        {
+            Placeholder = "Amount",
+            Keyboard = Keyboard.Numeric
+        };
+
+        amountEntry.SetBinding(
+            Entry.TextProperty,
+            new Binding(
+                "Expense.Amount",
+                mode: BindingMode.TwoWay));
+        
+        //  Split
+        var splitPicker = new Picker
+        {
+            Title = "Split",
+            ItemDisplayBinding = new Binding(
+                ".",
+                converter: new EnumDescriptionConverter())
+        };
+        splitPicker.SetBinding(Picker.ItemsSourceProperty, new Binding("SplitTypes"));
+        splitPicker.SetBinding(Picker.SelectedItemProperty, new Binding("Expense.SplitType", BindingMode.TwoWay));
+
+        var sharesLayout = new VerticalStackLayout
+        {
+            Margin = new Thickness(0,16,0,0),
+            Spacing = 8
+        };
+        sharesLayout.SetBinding(
+            VisualElement.IsVisibleProperty,
+            "IsSplitEnabled");
+        sharesLayout.SetBinding(
+            BindableLayout.ItemsSourceProperty,
+            "Expense.Shares");
+        BindableLayout.SetItemTemplate(
+            sharesLayout,
+            new DataTemplate(() =>
+            {
+                var nameLabel = new Label
+                {
+                    VerticalOptions = LayoutOptions.Center,
+                    LineBreakMode = LineBreakMode.WordWrap
+                };
+
+                nameLabel.SetBinding(
+                    Label.TextProperty,
+                    "Participant.Name");
+
+                var shareEntry = new Entry
+                {
+                    Keyboard = Keyboard.Numeric,
+                    HorizontalTextAlignment = TextAlignment.End
+                };
+
+                shareEntry.SetBinding(
+                    Entry.TextProperty,
+                    new Binding("Amount", mode: BindingMode.TwoWay));
+
+                var row = new Grid
+                {
+                    ColumnSpacing = 12,
+                    ColumnDefinitions =
+                    {
+                        new ColumnDefinition { Width = GridLength.Star },
+                        new ColumnDefinition { Width = new GridLength(120) }
+                    }
+                };
+
+                row.Add(nameLabel, column: 0);
+                row.Add(shareEntry, column: 1);
+
+                return row;
+            }));
+        
+        var splitCheckBox = new CheckBox();
+
+        splitCheckBox.SetBinding(
+            CheckBox.IsCheckedProperty,
+            new Binding(
+                "IsSplitEnabled",
+                mode: BindingMode.TwoWay));
+
+        var splitHeader = new HorizontalStackLayout
+        {
+            Spacing = 8,
+            Children =
+            {
+                splitCheckBox,
+                new Label
+                {
+                    Text = "Split",
+                    VerticalOptions = LayoutOptions.Center
+                }
+            }
+        };
+
+        splitPicker.SetBinding(
+            Picker.IsEnabledProperty,
+            "IsSplitEnabled");
+        
         //  Parent container
         var layout = new VerticalStackLayout
         {
@@ -86,7 +188,11 @@ public partial class AddExpensePage : ContentPage
                 header,
                 expenseTitle,
                 categoryPicker,
-                paidByPicker
+                paidByPicker,
+                amountEntry,
+                splitHeader,
+                splitPicker,
+                sharesLayout
             }
         };
         

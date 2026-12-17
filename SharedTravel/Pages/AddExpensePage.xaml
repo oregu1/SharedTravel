@@ -4,8 +4,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:viewModels="clr-namespace:SharedTravel.ViewModels"
              xmlns:models="clr-namespace:SharedTravel.Models"
+             xmlns:converters="clr-namespace:SharedTravel.Converters"
              x:Class="SharedTravel.Pages.AddExpensePage"
              x:DataType="viewModels:AddExpenseViewModel">
+    <ContentPage.Resources>
+        <converters:EnumDescriptionConverter
+            x:Key="EnumDescriptionConverter" />
+    </ContentPage.Resources>
     <ContentPage.Content>
         <VerticalStackLayout Padding="16,0">
             <Label
@@ -24,12 +29,66 @@
                 ItemsSource="{Binding Categories}"
                 ItemDisplayBinding="{Binding Type, x:DataType=models:Category}"
                 SelectedItem="{Binding Expense.Category, Mode=TwoWay}"/>
+            
             <!-- PAID BY -->
             <Picker
                 Title="Paid By"
                 ItemsSource="{Binding Trip.Participants}"
                 ItemDisplayBinding="{ Binding Name, x:DataType=models:Participant}"
                 SelectedItem="{ Binding Expense.PaidBy, Mode=TwoWay}"/>
+            
+            <!-- EXPENSE AMOUNT -->
+            <Entry
+                x:Name="AmountEntry"
+                Placeholder="Amount"
+                Keyboard="Numeric"
+                Text="{Binding Expense.Amount, Mode=TwoWay}" />
+            
+            <!-- SPLIT TYPE -->
+            <HorizontalStackLayout Spacing="8">
+                <CheckBox
+                    IsChecked="{Binding IsSplitEnabled, Mode=TwoWay}" />
+
+                <Label
+                    Text="Split"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Picker
+                Title="Split"
+                ItemsSource="{Binding SplitTypes}"
+                ItemDisplayBinding="{Binding .,
+                x:DataType=models:SplitType,
+                Converter={StaticResource EnumDescriptionConverter}}"
+                SelectedItem="{Binding Expense.SplitType, Mode=TwoWay}"
+                IsEnabled="{Binding IsSplitEnabled}"/>
+            
+            <VerticalStackLayout
+                Margin="0,16,0,0"
+                Spacing="8"
+                IsVisible="{Binding IsSplitEnabled}"
+                BindableLayout.ItemsSource="{Binding Expense.Shares}">
+
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:ExpenseShare">
+                        <Grid
+                            ColumnDefinitions="*,120"
+                            ColumnSpacing="12">
+
+                            <Label
+                                Grid.Column="0"
+                                Text="{Binding Participant.Name}"
+                                VerticalOptions="Center"
+                                LineBreakMode="WordWrap" />
+
+                            <Entry
+                                Grid.Column="1"
+                                Keyboard="Numeric"
+                                HorizontalTextAlignment="End"
+                                Text="{Binding Amount, Mode=TwoWay}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ContentPage.Content>
 </ContentPage>

@@ -1,15 +1,23 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using System.Collections.ObjectModel;
+using System.ComponentModel.DataAnnotations.Schema;
+using SharedTravel.Models.Helpers;
 
 namespace SharedTravel.Models;
 
-public class Expense
+public partial class Expense : ObservableObject
 {
     public Guid Id { get; set; } = Guid.NewGuid();
     public string Title { get; set; } = "";
-    public decimal Amount { get; set; }
+    [ObservableProperty]
+    private decimal _amount;
     public DateTime Date { get; set; } = DateTime.Now;
-    public SplitType SplitType { get; set; }        // как делили (для отображения и редактирования)
-
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SplitTypeName))]
+    private SplitType _splitType;        // как делили (для отображения и редактирования)
+    [NotMapped]
+    public string SplitTypeName => _splitType.GetDescription();
+    
     public Guid TripId { get; set; }
     public Trip? Trip { get; set; }
 
@@ -20,5 +28,5 @@ public class Expense
     [ForeignKey(nameof(PaidByParticipantId))] // Для связи PaidBy используй внешний ключ PaidByParticipantId. nameof(PaidByParticipantId) возвращает строку "PaidByParticipantId"
     public Participant? PaidBy { get; set; }
 
-    public List<ExpenseShare> Shares { get; set; } = new();
+    public ObservableCollection<ExpenseShare> Shares { get; set; } = new ObservableCollection<ExpenseShare>();
 }

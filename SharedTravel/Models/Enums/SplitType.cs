@@ -1,8 +1,10 @@
-﻿namespace SharedTravel.Models;
+﻿using System.ComponentModel;
+
+namespace SharedTravel.Models;
 
 public enum SplitType
 {
-    Equally,      // Поровну между всеми
-    BySelected,   // Поровну между выбранными людьми
-    ByAmount      // Конкретные суммы
+    [Description("Equally")] Equally,      // Поровну между всеми
+    [Description("By selected")] BySelected,   // Поровну между выбранными людьми
+    [Description("By amount")] ByAmount      // Конкретные суммы
 }
