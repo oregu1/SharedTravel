@@ -10,6 +10,21 @@ public partial class AddExpenseViewModel : ObservableObject, IQueryAttributable
 {
     [ObservableProperty] private Trip? _trip;
     [ObservableProperty] private bool _isSplitEnabled;
+    
+    //  CONSTRUCTOR
+    public AddExpenseViewModel()
+    {
+        Expense.PropertyChanged += (_, args) =>
+        {
+            if (args.PropertyName is
+                nameof(Expense.Amount) or
+                nameof(Expense.SplitType) or
+                nameof(Expense.PaidBy))
+            {
+                RecalculateEqualShares();
+            }
+        };
+    }
     public ObservableCollection<Category> Categories { get; } = new ObservableCollection<Category>();
 
     public Expense Expense { get; } = new Expense();
@@ -36,6 +51,8 @@ public partial class AddExpenseViewModel : ObservableObject, IQueryAttributable
                     Participant = participant
                 });
             }
+            
+            RecalculateEqualShares();
         }
     }
     
@@ -56,6 +73,16 @@ public partial class AddExpenseViewModel : ObservableObject, IQueryAttributable
         }
     }
 
+    public void ClearAmount()
+    {
+        Expense.Amount = 0m;
+
+        foreach (var share in Expense.Shares)
+        {
+            share.Amount = 0m;
+        }
+    }
+
     private void RecalculateEqualShares()
     {
         if (!IsSplitEnabled ||
@@ -64,5 +91,45 @@ public partial class AddExpenseViewModel : ObservableObject, IQueryAttributable
         {
             return;
         }
+
+        var payerShare = Expense.Shares.FirstOrDefault(
+            share => share.ParticipantId == Expense.PaidBy?.Id);
+
+        // To split equally we need to select PaidBy
+        if (payerShare is null)
+            return;
+
+        var total = Math.Max(
+            0m,
+            decimal.Round(
+                Expense.Amount,
+                2,
+                MidpointRounding.AwayFromZero));
+
+        var count = Expense.Shares.Count;
+
+        //  Base share
+        var baseShare = decimal.Round(
+            total / count,
+            2,
+            MidpointRounding.ToZero);
+
+        //  Remainder
+        var remainder = total - baseShare * count;
+
+        foreach (var share in Expense.Shares)
+        {
+            share.Amount = baseShare;
+        }
+
+        //  Payer ALWAYS gets expense remainder
+        payerShare.Amount += remainder;
     }
+
+    #region EVENTS
+    partial void OnIsSplitEnabledChanged(bool value)
+    {
+        RecalculateEqualShares();
+    }
+    #endregion
 }

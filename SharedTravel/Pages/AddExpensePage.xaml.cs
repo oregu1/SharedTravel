@@ -13,7 +13,8 @@ public partial class AddExpensePage : ContentPage
         
         // Init();
     }
-    
+
+    #region EVENTS
     protected override async void OnAppearing() //  This method is called when the page appears on the screen. It loads categories from the database and handles any exceptions that may occur during the loading process.
     {
         base.OnAppearing();
@@ -34,6 +35,16 @@ public partial class AddExpensePage : ContentPage
         }
     }
 
+    private void OnAmountTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        if (string.IsNullOrWhiteSpace(e.NewTextValue) &&
+            BindingContext is AddExpenseViewModel viewModel)
+        {
+            viewModel.ClearAmount();
+        }
+    }
+    #endregion
+    
     private void Init()
     {
         var header = new Label
@@ -89,7 +100,9 @@ public partial class AddExpensePage : ContentPage
             Entry.TextProperty,
             new Binding(
                 "Expense.Amount",
-                mode: BindingMode.TwoWay));
+                mode: BindingMode.TwoWay,
+                stringFormat: "{0:0.##;-0.##;''}"));
+        amountEntry.TextChanged += OnAmountTextChanged;
         
         //  Split
         var splitPicker = new Picker

@@ -16,7 +16,7 @@ public partial class Expense : ObservableObject
     [NotifyPropertyChangedFor(nameof(SplitTypeName))]
     private SplitType _splitType;        // как делили (для отображения и редактирования)
     [NotMapped]
-    public string SplitTypeName => _splitType.GetDescription();
+    public string SplitTypeName => SplitType.GetDescription();
     
     public Guid TripId { get; set; }
     public Trip? Trip { get; set; }
@@ -26,7 +26,14 @@ public partial class Expense : ObservableObject
 
     public Guid PaidByParticipantId { get; set; }   // кто платил
     [ForeignKey(nameof(PaidByParticipantId))] // Для связи PaidBy используй внешний ключ PaidByParticipantId. nameof(PaidByParticipantId) возвращает строку "PaidByParticipantId"
-    public Participant? PaidBy { get; set; }
+    private Participant? _paidBy;
+
+    [ForeignKey(nameof(PaidByParticipantId))]
+    public Participant? PaidBy
+    {
+        get => _paidBy;
+        set => SetProperty(ref _paidBy, value);
+    }
 
     public ObservableCollection<ExpenseShare> Shares { get; set; } = new ObservableCollection<ExpenseShare>();
 }

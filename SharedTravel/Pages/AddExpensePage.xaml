@@ -42,7 +42,15 @@
                 x:Name="AmountEntry"
                 Placeholder="Amount"
                 Keyboard="Numeric"
-                Text="{Binding Expense.Amount, Mode=TwoWay}" />
+                TextChanged="OnAmountTextChanged">
+
+                <Entry.Text>
+                    <Binding
+                        Path="Expense.Amount"
+                        Mode="TwoWay"
+                        StringFormat="{}{0:0.##;-0.##;''}" />
+                </Entry.Text>
+            </Entry>
             
             <!-- SPLIT TYPE -->
             <HorizontalStackLayout Spacing="8">
